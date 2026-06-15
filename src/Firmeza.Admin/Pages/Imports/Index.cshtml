@@ -1,0 +1,31 @@
+@page
+@model Firmeza.Admin.Pages.Imports.IndexModel
+@{
+    ViewData["Title"] = "Carga masiva";
+}
+<section class="panel">
+    <form method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label asp-for="Upload" class="form-label">Archivo Excel desnormalizado</label>
+            <input asp-for="Upload" class="form-control" accept=".xlsx" />
+            <span asp-validation-for="Upload" class="text-danger"></span>
+        </div>
+        <button class="btn btn-primary">Importar datos</button>
+    </form>
+</section>
+@if (Model.Result is not null)
+{
+    <section class="panel mt-3">
+        <h2 class="h5">Resultado</h2>
+        <p>Productos: @Model.Result.ProductsProcessed | Clientes: @Model.Result.CustomersProcessed | Ventas: @Model.Result.SalesProcessed</p>
+        @if (Model.Result.Errors.Count > 0)
+        {
+            <ul>
+            @foreach (var error in Model.Result.Errors)
+            {
+                <li>@error</li>
+            }
+            </ul>
+        }
+    </section>
+}

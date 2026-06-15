@@ -1,0 +1,47 @@
+@page
+@model Firmeza.Admin.Pages.IndexModel
+@{
+    ViewData["Title"] = "Inicio";
+    static string Money(decimal value) => $"COP {value.ToString("N0", CultureInfo.GetCultureInfo("es-CO"))}";
+}
+<section class="admin-hero">
+    <div>
+        <span class="eyebrow">Resumen del negocio</span>
+        <h2>Panel de control Firmeza</h2>
+        <p>Consulta inventario, clientes, ventas y documentos del negocio desde una vista centralizada.</p>
+    </div>
+    <a class="btn btn-light" asp-page="/Sales/Create">Registrar venta</a>
+</section>
+<section class="metric-grid">
+    <article class="metric-card">
+        <span>Productos activos</span>
+        <strong>@Model.TotalProducts</strong>
+        <small>Catalogo disponible</small>
+    </article>
+    <article class="metric-card">
+        <span>Clientes</span>
+        <strong>@Model.TotalCustomers</strong>
+        <small>Registros comerciales</small>
+    </article>
+    <article class="metric-card">
+        <span>Ventas</span>
+        <strong>@Model.TotalSales</strong>
+        <small>Operaciones guardadas</small>
+    </article>
+    <article class="metric-card">
+        <span class="text-muted">Ingresos</span>
+        <strong>@Money(Model.TotalRevenue)</strong>
+        <small>Total historico</small>
+    </article>
+</section>
+<section class="panel mt-4 admin-overview">
+    <div>
+        <h2 class="h5">Operacion conectada</h2>
+        <p class="text-muted mb-0">El panel administra productos, clientes, ventas, importaciones Excel, exportaciones y recibos PDF.</p>
+    </div>
+    <div class="quick-actions">
+        <a class="btn btn-primary" asp-page="/Products/Create">Nuevo producto</a>
+        <a class="btn btn-outline-primary" asp-page="/Customers/Create">Nuevo cliente</a>
+        <a class="btn btn-outline-secondary" asp-page="/Imports/Index">Carga masiva</a>
+    </div>
+</section>

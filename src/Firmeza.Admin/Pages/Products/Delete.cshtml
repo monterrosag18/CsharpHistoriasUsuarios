@@ -1,0 +1,13 @@
+@page "{id:int}"
+@model Firmeza.Admin.Pages.Products.DeleteModel
+@{
+    ViewData["Title"] = "Eliminar producto";
+}
+<section class="panel">
+    <p>Confirma la eliminacion del producto <strong>@Model.Product?.Name</strong>.</p>
+    <form method="post">
+        <input type="hidden" asp-for="ProductId" />
+        <button class="btn btn-danger">Eliminar</button>
+        <a class="btn btn-outline-secondary" asp-page="/Products/Index">Cancelar</a>
+    </form>
+</section>

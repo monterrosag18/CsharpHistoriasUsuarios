@@ -1,0 +1,55 @@
+@page
+@model Firmeza.Admin.Pages.Products.IndexModel
+@{
+    ViewData["Title"] = "Productos";
+    static string Money(decimal value) => $"COP {value.ToString("N0", CultureInfo.GetCultureInfo("es-CO"))}";
+}
+<form class="toolbar row g-2 mb-3">
+    <div class="col-md-5">
+        <input name="q" value="@Model.Query" class="form-control" placeholder="Buscar por nombre o categoria" />
+    </div>
+    <div class="col-md-3">
+        <select name="category" class="form-select">
+            <option value="">Todas las categorias</option>
+            @foreach (var category in Model.Categories)
+            {
+                <option value="@category" selected="@(category == Model.Category)">@category</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-4 d-flex gap-2">
+        <button class="btn btn-primary">Buscar</button>
+        <a class="btn btn-dark" asp-page="/Products/Create">Nuevo</a>
+        <a class="btn btn-outline-success" asp-page-handler="Export">Excel</a>
+    </div>
+</form>
+<div class="table-wrap">
+    <table class="table table-hover mb-0">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Categoria</th>
+                <th>Unidad</th>
+                <th class="text-end">Precio</th>
+                <th class="text-end">Stock</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var product in Model.Products)
+        {
+            <tr>
+                <td>@product.Name</td>
+                <td>@product.Category</td>
+                <td>@product.Unit</td>
+                <td class="text-end">@Money(product.Price)</td>
+                <td class="text-end">@product.Stock</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-primary" asp-page="/Products/Edit" asp-route-id="@product.Id">Editar</a>
+                    <a class="btn btn-sm btn-outline-danger" asp-page="/Products/Delete" asp-route-id="@product.Id">Eliminar</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

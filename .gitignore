@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+.tools/
+work/
+outputs/
+.vs/
+.vscode/
+*.user
+*.suo
+*.log
+.env
+.env.*
+!*.env.example
+TestResults/
+coverage/
